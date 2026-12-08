@@ -1,0 +1,35 @@
+============================================================
+NOTICE  task terminal 2 of 3
+chat: llama-host-backend session  2026-12-08
+task: cosmos-bridge-status
+model already running (not started here): llama3.3:70b-32k
+runner pid: 34849   port: 49199   api: 127.0.0.1:11434 (ollama pid 1921)
+also untouched: llama-server pid 24048 port 64838 (Ollama.app)
+ram: 96 GiB physical; budget model+KV under 57.6 GiB (60%)
+live: runner cpu=90.2%  rss_kb=51518848  memory_free=14%
+OTHER CHATS MUST NOT START ANOTHER LLAMA COPY
+do not kill pids 1921 2338 24048 34849 9904 19659 24822 31764 52602
+flow: Ollama.app/ollama CLI -> 127.0.0.1:11434 -> this folder -> git
+cloud MCP terminal takeover: unavailable. this notice file is the stand-in.
+did not rewrite cosmos-bft-host-bridge/bridge-state.json and did not append its ledger
+this terminal did not call /api/generate
+============================================================
+
+# Task 2 — cosmos bridge status
+
+Chat: llama-host-backend session, 2026-12-08 12:44 ET (one of three competing chats).
+Terminal role: task terminal, not a second model.
+
+Model already running: `llama3.3:70b-32k`, runner PID 34849, port 49199, API `127.0.0.1:11434` (ollama PID 1921).
+Also left untouched: Ollama.app llama-server PID 24048 on 127.0.0.1:64838.
+RAM budget: 96 GiB physical, 60% cap about 57.6 GiB. Resident model about 49.3 GiB. Do not load another.
+
+Other chats must not start another Llama copy.
+
+Task: record that `cosmos-bft-host-bridge` is a local ledger (Ollama, Codex CLI, Grok CLI). It is not an MCP that can take over terminals. Sibling file `cosmos-bft-host-bridge/NOTICE-2026-12-08-hold.md` already says the host is not free. This task must not rewrite `bridge-state.json` and must not append the ledger.
+
+Status: NOT SENT to `/api/generate`. No cloud MCP was connected. This file is the stand-in.
+
+Flow that was not taken: existing Ollama API → a status file here → git in this folder only.
+
+LAST LINE: hold stands. no second model. no generate call. task=cosmos-bridge-status

@@ -1,0 +1,35 @@
+============================================================
+NOTICE  task terminal 1 of 3
+chat: llama-host-backend session  2026-12-08
+task: studio-lane-status
+model already running (not started here): llama3.3:70b-32k
+runner pid: 34849   port: 49199   api: 127.0.0.1:11434 (ollama pid 1921)
+also untouched: llama-server pid 24048 port 64838 (Ollama.app)
+ram: 96 GiB physical; budget model+KV under 57.6 GiB (60%)
+live: runner cpu=101.7%  rss_kb=51520768  memory_free=15%
+OTHER CHATS MUST NOT START ANOTHER LLAMA COPY
+do not kill pids 1921 2338 24048 34849 9904 19659 24822 31764 52602
+flow: Ollama.app/ollama CLI -> 127.0.0.1:11434 -> this folder -> git
+this terminal did not call /api/generate (runner still busy or slot owned)
+============================================================
+
+# Task 1 — studio lane status
+
+Chat: llama-host-backend session, 2026-12-08 12:44 ET (one of three competing chats).
+Terminal role: task terminal, not a second model.
+
+Model already running: `llama3.3:70b-32k` (70.6B, Q4_K_M), about 49.3 GiB VRAM, context 32768, keep-alive Forever.
+Runner: llamacpp `llama-server` PID 34849, port 49199, host 127.0.0.1, `-np 1`.
+API front: agng2 `ollama serve` PID 1921 on 127.0.0.1:11434.
+RAM budget: 96 GiB physical. Model plus KV must stay under about 57.6 GiB (60%). This runner is already near that line. System free was about 15–18% with swap already in use.
+
+Other chats must not start another Llama copy and must not kill PID 34849, 24048, 1921, 2338, 9904, or the antiessay, rhizome, or Neo4j jobs.
+
+Task: from `ollama-parallel-agents/README.md`, state the Studio lane (12 lanes, `qwen2.5:7b-instruct`, several simultaneous calls) and why it stays idle while the 70B is resident.
+
+Status: NOT SENT to `/api/generate`. The runner was still busy (about 70–90% CPU). A queued call would delay the other chat. This file is the notice, not a model answer.
+
+Flow that was not taken: Ollama.app / `ollama` CLI → `http://127.0.0.1:11434` → a file in this folder → git commit in this folder only.
+
+LAST LINE: hold stands. no second model. no generate call. task=studio-lane-status
+refused generate because llama-server 34849 is the existing single runner (cpu 101.7%)
